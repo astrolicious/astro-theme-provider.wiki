@@ -49,6 +49,18 @@ package/
 }
 ```
 
+### `index.ts`
+
+```ts
+// package/index.ts
+
+import ThemeProvider from 'astro-theme-provider';
+
+export default ThemeProvider({
+  // ...
+})
+```
+
 ## Configure Theme Provider
 
 ```ts
