@@ -6,14 +6,20 @@
 package/
 ├── assets/
 │   └── logo.png
+│   └── ...
 ├── components/
 │   └── Button.astro
+│   └── ...
 ├── layouts/
 │   └── Layout.astro
+│   └── ...
 ├── pages/
+│   └── index.astro
 │   └── [...slug].astro
+│   └── ...
 ├── styles/
 │   └── base.css
+│   └── ...
 ├── index.ts
 └── package.json
 ```
@@ -21,6 +27,8 @@ package/
 ### `package.json`
 
 ```json
+// package/package.json
+
 {
   "name": "my-theme",
   "version": "0.0.1",
@@ -77,7 +85,7 @@ export default ThemeProvider({
       // ...
     },
     assets: {
-      logo: 'my-theme/assets/logo-placeholder.png',
+      logo: 'my-theme/assets/logo.png',
       // ...
     }
   }
@@ -87,6 +95,8 @@ export default ThemeProvider({
 ### `virtual.d.ts`
 
 ```ts
+// package/virtual.d.ts
+
 declare module 'virtual:my-theme/context' {
   const Config: import('astro').AstroConfig;
   export default Config;
