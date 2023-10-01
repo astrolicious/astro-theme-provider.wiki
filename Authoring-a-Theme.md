@@ -59,7 +59,7 @@ export default ThemeProvider({
 
 ### `virtual.d.ts`
 
-```
+```ts
 declare module 'virtual:my-theme/context' {
   const Config: import('astro').AstroConfig;
   export default Config;
@@ -119,3 +119,7 @@ export default ThemeProvider({
   }
 })
 ```
+
+### Example
+
+[Example of a theme package](https://github.com/BryceRussell/astro-theme-provider/tree/master/examples/test/package)
