@@ -120,43 +120,27 @@ declare module 'virtual:my-theme/assets' {
 }
 ```
 
-## Configure Theme Provider
-
-```ts
-// package/index.ts
-
-import ThemeProvider from 'astro-theme-provider';
-import { z } from 'astro/zod'
-
-const configSchema = z.object({
-  title: z.string(),
-  description: z.string()
-})
-
-export type MyThemeConfig = z.infer<typeof configSchema>
-
-export default ThemeProvider({
-  name: 'my-theme',
-  configSchema,
-  entryPoints: {
-    '[...slug]': 'my-theme/pages/[...slug].astro',
-    '404': 'my-theme/pages/404.astro'
-  },
-  exports: {
-    css: ['my-theme/styles/base.css'],
-    components: {
-      Layout: 'my-theme/layouts/Layout.astro',
-      Button: 'my-theme/components/Button.astro',
-      // ...
-    },
-    assets: {
-      logo: 'my-theme/assets/logo.png'
-      // ...
-    }
-  }
-})
-```
-
 ### Example
 
 [Example of a theme package](https://github.com/BryceRussell/astro-theme-provider/tree/master/examples/test/package)
+
+## Configuring the Theme Provider
+
+### `name`
+
+Name of your theme, recommended to your package name. Used to create virtual module names: 
+
+```ts
+import config from 'virtual:[name]/config';
+```
+
+### `configSchema`
+
+### `entryPoints`
+
+### `exports.css`
+
+### `exports.components`
+
+### `exports.assets`
+
