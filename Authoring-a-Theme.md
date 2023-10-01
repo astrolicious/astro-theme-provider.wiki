@@ -57,6 +57,34 @@ export default ThemeProvider({
 })
 ```
 
+### `virtual.d.ts`
+
+```
+declare module 'virtual:my-theme/context' {
+  const Config: import('astro').AstroConfig;
+  export default Config;
+}
+
+declare module 'virtual:my-theme/config' {
+  const Config: import('my-theme').MyThemeConfig;
+  export default Config;
+}
+
+declare module 'virtual:my-theme/css' {}
+
+declare module 'virtual:my-theme/components' {
+  export const Layout: typeof import('./layouts/Layout.astro').default;
+  export const Button: typeof import('./components/Button.astro').default;
+  ...
+}
+
+declare module 'virtual:my-theme/assets' {
+  type ImageMetadata = import('astro').ImageMetadata;
+  export const logo: ImageMetadata
+  ...
+}
+```
+
 ## Configure Theme Provider
 
 ```ts
