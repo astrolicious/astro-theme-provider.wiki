@@ -120,6 +120,10 @@ declare module 'virtual:my-theme/assets' {
 }
 ```
 
+## Package Examples
+
+[Test package](https://github.com/BryceRussell/astro-theme-provider/tree/master/examples/test/package)
+
 ## Configuring the Theme Provider
 
 ### `name`
@@ -140,6 +144,6 @@ import config from 'virtual:[name]/config';
 
 ### `exports.assets`
 
-## Package Examples
+## Authoring Pages
 
-[Test package](https://github.com/BryceRussell/astro-theme-provider/tree/master/examples/test/package)
+## Authoring Components
