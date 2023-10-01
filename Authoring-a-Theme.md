@@ -1,7 +1,3 @@
-# Authoring a Theme
-
-> WIP
-
 ## Create a NPM package
 
 ### Folder structure
