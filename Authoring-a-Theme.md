@@ -51,9 +51,36 @@ package/
 // package/index.ts
 
 import ThemeProvider from 'astro-theme-provider';
+import { z } from 'astro/zod'
+
+const configSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  // ...
+})
+
+export type MyThemeConfig = z.infer<typeof configSchema>
 
 export default ThemeProvider({
-  // ...
+  name: 'my-theme',
+  configSchema,
+  entryPoints: {
+    '/': 'my-theme/pages/index.astro',
+    '[...slug]': 'my-theme/pages/[...slug].astro',
+     // ...
+  },
+  exports: {
+    css: ['my-theme/styles/base.css'],
+    components: {
+      Layout: 'my-theme/layouts/Layout.astro',
+      Button: 'my-theme/components/Button.astro',
+      // ...
+    },
+    assets: {
+      logo: 'my-theme/assets/logo-placeholder.png',
+      // ...
+    }
+  }
 })
 ```
 
@@ -75,13 +102,13 @@ declare module 'virtual:my-theme/css' {}
 declare module 'virtual:my-theme/components' {
   export const Layout: typeof import('./layouts/Layout.astro').default;
   export const Button: typeof import('./components/Button.astro').default;
-  ...
+  // ...
 }
 
 declare module 'virtual:my-theme/assets' {
   type ImageMetadata = import('astro').ImageMetadata;
   export const logo: ImageMetadata
-  ...
+  // ...
 }
 ```
 
@@ -111,10 +138,12 @@ export default ThemeProvider({
     css: ['my-theme/styles/base.css'],
     components: {
       Layout: 'my-theme/layouts/Layout.astro',
-      Button: 'my-theme/components/Button.astro'
+      Button: 'my-theme/components/Button.astro',
+      // ...
     },
     assets: {
       logo: 'my-theme/assets/logo.png'
+      // ...
     }
   }
 })
