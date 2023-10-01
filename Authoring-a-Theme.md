@@ -27,8 +27,6 @@ package/
 ### `package.json`
 
 ```json
-// package/package.json
-
 {
   "name": "my-theme",
   "version": "0.0.1",
